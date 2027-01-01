@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>가족·친구 연하장</title>
+<meta name="description" content="2027 정미년, 따뜻한 마음과 함께 새해 연하장이 도착했습니다." />
+<link rel="canonical" href="https://blissmiseon.github.io/family-newyear/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="가족·친구 연하장" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="새해 복 많이 받으세요 · 가족·친구 연하장" />
+<meta property="og:description" content="2027 정미년, 따뜻한 마음과 함께 새해 연하장이 도착했습니다." />
+<meta property="og:url" content="https://blissmiseon.github.io/family-newyear/" />
+<meta property="og:image" content="https://blissmiseon.github.io/family-newyear/assets/og-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="떡국 상을 앞에 두고 손 흔들며 웃는 한복 입은 가족" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="새해 복 많이 받으세요 · 가족·친구 연하장" />
+<meta name="twitter:description" content="2027 정미년, 따뜻한 마음과 함께 새해 연하장이 도착했습니다." />
+<meta name="twitter:image" content="https://blissmiseon.github.io/family-newyear/assets/og-card.jpg" />
+<meta name="theme-color" content="#ece8df" />
+<!-- 카카오톡 공유: 바로 아래 한 줄, 빈 따옴표 안에 JavaScript 키를 넣으면 카톡 카드로 바로 보내요 -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js"></script>
+<script>window.KAKAO_JS_KEY = '';</script>
+<script>if (window.Kakao && !window.Kakao.isInitialized() && window.KAKAO_JS_KEY) { window.Kakao.init(window.KAKAO_JS_KEY); }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ece8df; --bg2:#d9d2c4; --ink:#2e2c28; --muted:#6f6a5e;
+    --paper:#fffdf7; --paper-ink:#2b3330; --paper-muted:#7a8078;
+    --red:#c62f36; --red-dark:#a9242c; --teal:#17616b; --line:#e3ded2;
+    --shadow:0 30px 70px rgba(60,52,40,.28),0 4px 14px rgba(60,52,40,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#23211d; --bg2:#151310; --ink:#ece8df; --muted:#aca596;
+      --shadow:0 30px 70px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Noto Sans KR",system-ui,sans-serif; color:var(--ink);
+    background:radial-gradient(120% 90% at 50% 0%,var(--bg) 0%,var(--bg2) 100%);
+    min-height:100dvh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit}
+  button{min-height:40px;cursor:pointer}
+  #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .flake{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;
+    animation:fall linear infinite;will-change:transform}
+  @keyframes fall{to{transform:translate3d(var(--drift),105dvh,0)}}
+  @media (prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+
+  .brand{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:20px 16px 4px;font-weight:700;letter-spacing:.02em;font-size:15px}
+  .brand svg{width:22px;height:22px}
+  .brand small{color:var(--muted);font-weight:500}
+
+  main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+    padding:12px 16px 34px;gap:16px}
+
+  .stage{width:min(420px,94vw);perspective:1400px}
+  .card{position:relative;width:100%;aspect-ratio:400/610;max-height:calc(100dvh - 250px);min-height:500px}
+  @media (max-width:480px){.card{min-height:480px;max-height:none;aspect-ratio:auto;height:min(620px,calc(100dvh - 240px))}}
+  .face{position:absolute;inset:0;background:var(--paper);color:var(--paper-ink);
+    border-radius:14px;box-shadow:var(--shadow);overflow:hidden;
+    transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1);
+    display:flex;flex-direction:column}
+  .face[hidden]{display:none}
+  .face.cover{transform:rotate(-.6deg)}
+  .card.open .face.cover{opacity:0;transform:rotateY(-72deg) rotate(-1deg);pointer-events:none}
+  .face.inside{opacity:0;transform:rotateY(55deg) scale(.97);pointer-events:none}
+  .card.open .face.inside{opacity:1;transform:none;pointer-events:auto}
+  @media (prefers-reduced-motion:reduce){.face{transition:opacity .2s ease}.card.open .face.cover,.face.inside{transform:none}}
+
+  /* cover */
+  .cover{padding:18px 20px 20px}
+  .cover .frame{flex:1;min-height:0;border-radius:30px;overflow:hidden;
+    border:1px solid #d9d4c7;box-shadow:inset 0 0 0 5px var(--paper)}
+  .cover .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+  .cover .to{margin:16px 4px 2px;color:var(--paper-muted);font-size:14.5px;word-break:keep-all}
+  .cover .to b{color:var(--paper-ink);font-weight:700}
+  .cover .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 4px}
+  .cover h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(27px,7.4vw,34px);
+    line-height:1.28;margin:2px 0 0;letter-spacing:-.01em}
+  .open-btn{flex:none;border:0;border-radius:999px;background:var(--red);color:#fff;
+    font-weight:700;font-size:15px;padding:11px 20px;box-shadow:0 6px 16px rgba(198,47,54,.38);
+    animation:pulse 2.6s ease-in-out infinite}
+  .open-btn:active{background:var(--red-dark)}
+  @keyframes pulse{0%,100%{box-shadow:0 6px 16px rgba(198,47,54,.38),0 0 0 0 rgba(198,47,54,.35)}
+    50%{box-shadow:0 6px 16px rgba(198,47,54,.38),0 0 0 9px rgba(198,47,54,0)}}
+  @media (prefers-reduced-motion:reduce){.open-btn{animation:none}}
+  .cover .year{margin:12px 4px 0;color:var(--paper-muted);font-size:12.5px;letter-spacing:.14em}
+
+  /* inside */
+  .inside{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .inside .photo{flex:none;height:27%;min-height:138px}
+  .inside .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+  .letter{padding:16px 24px 8px}
+  .letter .dear{font-family:"Noto Serif KR",serif;font-weight:700;font-size:19px;margin:0 0 10px;word-break:keep-all}
+  .letter p{margin:0 0 10px;font-size:14.5px;line-height:1.72;color:#3d4541;word-break:keep-all}
+  .promise{display:flex;gap:8px;margin:12px 0 2px}
+  .promise span{flex:1;text-align:center;background:#f3efe3;border:1px solid var(--line);
+    border-radius:12px;padding:9px 4px;font-size:12.5px;font-weight:700;color:var(--teal);line-height:1.45}
+  .sign{margin-top:10px;text-align:right}
+  .sign .name{font-family:"Nanum Pen Script",cursive;font-size:30px;line-height:1.2;color:var(--paper-ink)}
+  .inside .actions{display:flex;gap:8px;padding:6px 24px 18px;margin-top:auto}
+  .ghost{flex:1;border:1px solid var(--line);background:#fff;color:var(--paper-ink);
+    border-radius:999px;font-weight:700;font-size:14px;padding:10px 8px}
+  .ghost.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* recipient picker on main */
+  .picker{width:min(440px,94vw);text-align:center}
+  .picker p{margin:0 0 9px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 15px;
+    font-size:14px;font-weight:700;color:var(--paper-ink);box-shadow:0 3px 10px rgba(60,52,40,.10)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  .make-btn{border:0;border-radius:999px;background:var(--red);color:#fff;
+    font-weight:700;font-size:15px;padding:12px 26px;box-shadow:0 8px 22px rgba(198,47,54,.35);
+    display:inline-flex;align-items:center;gap:8px}
+  .make-btn:active{background:var(--red-dark)}
+  .hint{color:var(--muted);font-size:13px;margin:-6px 0 0;text-align:center;line-height:1.6}
+
+  /* editor sheet */
+  .scrim{position:fixed;inset:0;background:rgba(24,30,29,.45);z-index:10;opacity:0;
+    pointer-events:none;transition:opacity .3s ease}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;z-index:11;left:50%;bottom:0;transform:translate(-50%,105%);
+    width:min(480px,100vw);max-height:88dvh;overflow-y:auto;background:var(--paper);color:var(--paper-ink);
+    border-radius:22px 22px 0 0;padding:10px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transition:transform .38s cubic-bezier(.22,.8,.3,1);box-shadow:var(--shadow)}
+  .sheet.show{transform:translate(-50%,0)}
+  @media (min-width:760px){
+    .sheet{left:auto;right:28px;bottom:28px;transform:translateY(24px);opacity:0;pointer-events:none;
+      border-radius:22px;width:400px}
+    .sheet.show{transform:none;opacity:1;pointer-events:auto}
+  }
+  .grab{width:44px;height:5px;border-radius:99px;background:#d8d2c2;margin:4px auto 12px}
+  .sheet h2{font-family:"Noto Serif KR",serif;font-size:20px;margin:0 0 4px}
+  .sheet .sub{color:var(--paper-muted);font-size:13.5px;margin:0 0 16px;line-height:1.6}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;
+    background:#fff;padding:11px 13px;font-size:15px;color:var(--paper-ink)}
+  .field textarea{min-height:84px;resize:vertical;line-height:1.7}
+  .field textarea.body-text{min-height:172px}
+  .field .help{color:var(--paper-muted);font-size:12.5px;line-height:1.55;margin:7px 2px 0}
+  .wish-row{display:flex;gap:8px}
+  .wish-row input{flex:1;min-width:0;text-align:center;padding:11px 6px;font-size:14px}
+  .reset-btn{display:block;margin:9px 0 0 auto;border:1px solid var(--line);background:#fff;
+    color:var(--teal);border-radius:999px;font-weight:700;font-size:13px;padding:7px 14px;min-height:36px}
+  .letter p,.preview p{white-space:pre-line}
+  .cover h1{word-break:keep-all}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .sheet .chips{justify-content:flex-start}
+  .sheet .chip{box-shadow:none}
+  .preview{margin-top:10px;background:#f3efe3;border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;font-size:13.5px;line-height:1.68;color:#3d4541;word-break:keep-all}
+  .preview p{margin:0 0 8px}
+  .preview p:last-child{margin-bottom:0}
+  .preview .p-dear{font-family:"Noto Serif KR",serif;font-weight:700;font-size:15px;color:var(--paper-ink)}
+  .sheet .row-btns{display:flex;gap:8px;margin-top:18px}
+  .sheet .row-btns .ghost{padding:12px 8px}
+
+  /* share buttons */
+  .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+    background:var(--teal);color:#fff;font-weight:700;font-size:15px;padding:12px 26px;
+    box-shadow:0 8px 22px rgba(23,97,107,.32)}
+  .share-btn:active{background:#114f57}
+  .share-btn svg{width:18px;height:18px;flex:none}
+
+  /* kakao share studio */
+  .btn-kakao{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;
+    padding:0 20px;border:none;border-radius:999px;background:#FEE500;color:#191600;font-weight:800;font-size:17px;
+    letter-spacing:-.01em;line-height:1;cursor:pointer;touch-action:manipulation;
+    box-shadow:0 12px 22px -14px rgba(120,96,0,.55),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .14s ease,background-color .2s ease}
+  .btn-kakao:active{transform:scale(.98);background:#f4dc00}
+  .btn-kakao.share-wide{min-height:50px;margin-top:10px;font-size:16px}
+  .kakao-stage{border-radius:18px;padding:14px 14px 16px;background:linear-gradient(160deg,#f1e9d9,#e3d7c1);
+    border:1px solid #ddd2bc;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+  .kakao-card{max-width:252px;margin:0 auto;border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 16px 30px -20px rgba(60,52,40,.55),0 2px 6px -3px rgba(60,52,40,.18)}
+  .kakao-card-img{display:block;width:100%;aspect-ratio:1200/630;height:auto;object-fit:cover;background:#e6dcc8}
+  .kakao-card-body{padding:10px 13px 12px}
+  .kakao-card-title{margin:0 0 3px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:#191919;line-height:1.35}
+  .kakao-card-desc{margin:0 0 10px;font-size:12.5px;color:#58595c;letter-spacing:-.01em;line-height:1.45}
+  .kakao-card-btn{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:8px;
+    background:#f5f5f5;color:#262626;font-size:13.5px;font-weight:700}
+  .share-row{display:flex;gap:8px;margin-top:9px}
+  .share-row .ghost{padding:12px 8px}
+  .share-url-wrap{margin:12px 0 0}
+  .share-url-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;margin:0 0 6px;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--paper-muted)}
+  .share-url-label span:last-child{font-weight:600;color:#a49d8c}
+  .share-url{display:block;width:100%;height:66px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;
+    background:#f7f3e8;color:#3d4541;font-family:inherit;font-size:12.5px;line-height:1.55;letter-spacing:-.01em;
+    resize:none;outline:none;overflow-wrap:break-word;word-break:break-all;-webkit-user-select:text;user-select:text;cursor:text}
+  .share-url:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(23,97,107,.16)}
+  .share-status{margin:9px 0 0;min-height:20px;font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:#8a5a12}
+  .share-status.ok{color:#2f6b46}
+  .share-status.err{color:#a9242c}
+
+  .toast{position:fixed;z-index:20;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#26302e;color:#fff;font-size:14px;font-weight:700;
+    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s ease;
+    box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="brand">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.7-9.2C.7 8.4 2.6 4.8 6.1 4.8c2 0 3.7 1.1 4.6 2.7l1.3 2.2 1.3-2.2c.9-1.6 2.6-2.7 4.6-2.7 3.5 0 5.4 3.6 3.8 7C19.5 16.4 12 21 12 21Z" fill="#c62f36"/></svg>
+  새해 인사 <small>· 가족과 친구들에게</small>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="card" id="card">
+      <!-- 표지 -->
+      <section class="face cover" id="coverFace" aria-label="연하장 표지">
+        <div class="frame">
+          <img src="assets/cover.jpg" alt="떡국 상을 앞에 두고 손 흔들며 웃는 엄마 아빠와 남녀 쌍둥이 수채화, 창밖에는 눈 내리는 마을과 새해 해돋이">
+        </div>
+        <p class="to"><span id="coverPrefix">사랑하는</span> <b id="coverTo">우리 가족 여러분</b>께</p>
+        <div class="row">
+          <h1 id="coverTitle">새해 복 많이 받으세요</h1>
+          <button class="open-btn" id="openBtn" type="button">카드 열기</button>
+        </div>
+        <p class="year">2027 · 정미년 새해</p>
+      </section>
+
+      <!-- 속지 -->
+      <section class="face inside" id="insideFace" aria-label="연하장 속지" hidden>
+        <div class="photo">
+          <img src="assets/inside.jpg" alt="따뜻한 차를 나누며 웃고 있는 엄마 아빠와 남녀 쌍둥이 수채화">
+        </div>
+        <div class="letter">
+          <p class="dear" id="dearLine">우리 가족 여러분, 새해 복 많이 받으세요.</p>
+          <div id="letterBody"></div>
+          <div class="promise" aria-label="새해 소망">
+            <span id="wish1">온 가족 건강</span>
+            <span id="wish2">웃음 가득</span>
+            <span id="wish3">자주 모이기</span>
+          </div>
+          <p class="sign">
+            <span class="name" id="signName">김미선 드림</span>
+          </p>
+        </div>
+        <div class="actions">
+          <button class="ghost" id="closeBtn" type="button">카드 닫기</button>
+          <button class="ghost solid" id="copyBtn" type="button">인사말 복사</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="picker">
+    <p>누구에게 보낼까요?</p>
+    <div class="chips group-chips" role="group" aria-label="받는 분 고르기">
+      <button class="chip" type="button" data-g="family" aria-pressed="true">우리 가족</button>
+      <button class="chip" type="button" data-g="friend" aria-pressed="false">친구</button>
+      <button class="chip" type="button" data-g="coworker" aria-pressed="false">친한 동료</button>
+      <button class="chip" type="button" data-g="neighbor" aria-pressed="false">동네 지인</button>
+      <button class="chip" type="button" data-g="alumni" aria-pressed="false">학교 동문</button>
+    </div>
+  </div>
+
+  <button class="make-btn" id="makeBtn" type="button">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    문구 고치고 꾸미기
+  </button>
+  <button class="share-btn" id="shareBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.6c-4.9 0-8.9 3.1-8.9 7 0 2.4 1.5 4.6 3.8 5.9l-.8 3.1 3.5-2.1c.8.2 1.6.3 2.4.3 4.9 0 8.9-3.1 8.9-7s-4-7.2-8.9-7.2Z" fill="#fff"/><circle cx="8.4" cy="10.7" r="1.05" fill="#17616b"/><circle cx="12" cy="10.7" r="1.05" fill="#17616b"/><circle cx="15.6" cy="10.7" r="1.05" fill="#17616b"/></svg>
+    카톡으로 보내기
+  </button>
+  <p class="hint">받는 분을 고르면 인사말이 그에 맞게 바뀌어요.<br>이름과 인사말 문구를 직접 고쳐 이미지로 저장하거나 카톡으로 보내 보세요.</p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-label="연하장 꾸미기" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <h2>내 연하장으로 바꾸기</h2>
+  <p class="sub">받는 분을 고르고 이름과 인사말 문구를 고치면, 아래 미리보기와 카드에 바로 반영돼요.</p>
+
+  <div class="field">
+    <label>받는 분 고르기</label>
+    <div class="chips group-chips" role="group" aria-label="받는 분 고르기">
+      <button class="chip" type="button" data-g="family" aria-pressed="true">우리 가족</button>
+      <button class="chip" type="button" data-g="friend" aria-pressed="false">친구</button>
+      <button class="chip" type="button" data-g="coworker" aria-pressed="false">친한 동료</button>
+      <button class="chip" type="button" data-g="neighbor" aria-pressed="false">동네 지인</button>
+      <button class="chip" type="button" data-g="alumni" aria-pressed="false">학교 동문</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="toInput">받는 분 이름</label>
+    <input id="toInput" type="text" value="우리 가족 여러분" maxlength="24" placeholder="예: 우리 가족 여러분, 영희야, 동문 여러분">
+  </div>
+  <div class="field">
+    <label for="titleInput">표지 제목</label>
+    <input id="titleInput" type="text" value="새해 복 많이 받으세요" maxlength="30" placeholder="예: 새해 복 많이 받으세요">
+  </div>
+  <div class="field">
+    <label for="bodyInput">인사말 문구</label>
+    <textarea id="bodyInput" class="body-text" maxlength="500" placeholder="전하고 싶은 새해 인사를 적어 주세요."></textarea>
+    <p class="help">문장을 자유롭게 고칠 수 있어요. 빈 줄을 넣으면 문단이 나뉘어요.</p>
+    <button class="reset-btn" id="resetTextBtn" type="button">기본 문구로 되돌리기</button>
+  </div>
+  <div class="field">
+    <label>새해 소망 <span style="color:var(--paper-muted);font-weight:500">(카드 속지 아래 세 칸)</span></label>
+    <div class="wish-row">
+      <input id="wishInput1" type="text" maxlength="12" aria-label="새해 소망 첫째">
+      <input id="wishInput2" type="text" maxlength="12" aria-label="새해 소망 둘째">
+      <input id="wishInput3" type="text" maxlength="12" aria-label="새해 소망 셋째">
+    </div>
+  </div>
+  <div class="field">
+    <label for="fromInput">보내는 분</label>
+    <input id="fromInput" type="text" value="김미선" maxlength="24" placeholder="예: 김미선, 막내 미선">
+  </div>
+  <div class="field">
+    <label>미리보기</label>
+    <div class="preview" id="greetingPreview" aria-live="polite" aria-label="고친 인사말 미리보기"></div>
+  </div>
+
+  <div class="row-btns">
+    <button class="ghost" id="saveImgBtn" type="button">이미지로 저장</button>
+    <button class="ghost solid" id="doneBtn" type="button">카드 보기</button>
+  </div>
+  <button class="btn-kakao share-wide" id="sheetShareBtn" type="button">카톡으로 보내기</button>
+</section>
+
+<!-- ================= 카톡 공유 스튜디오 ================= -->
+<section class="sheet" id="shareSheet" aria-label="카톡으로 보내기" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <h2>카톡으로 보내기</h2>
+  <p class="sub">받는 분에게는 이렇게 보여요. 카카오톡에 링크를 보내면 미리보기 카드가 떠요.</p>
+
+  <div class="share-studio">
+    <div class="kakao-stage">
+      <div class="kakao-card" aria-hidden="true">
+        <img class="kakao-card-img" src="assets/og-card.jpg" alt="" width="1200" height="630" decoding="async">
+        <div class="kakao-card-body">
+          <p class="kakao-card-title">새해 복 많이 받으세요 · 가족·친구 연하장</p>
+          <p class="kakao-card-desc">2027 정미년, 따뜻한 마음과 함께 새해 연하장이 도착했습니다.</p>
+          <span class="kakao-card-btn">연하장 열기</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-kakao" id="kakaoShareBtn">카카오톡으로 보내기</button>
+    <div class="share-row">
+      <button type="button" class="ghost" id="linkCopyBtn">링크 복사</button>
+      <button type="button" class="ghost" id="previewBtn">받는 화면 보기</button>
+    </div>
+    <div class="share-url-wrap">
+      <p class="share-url-label" id="shareUrlLabel"><span>받는 분에게 전해질 내 링크</span><span>이름·문구가 주소에 담겨요</span></p>
+      <textarea class="share-url" id="shareUrlBox" rows="2" readonly aria-labelledby="shareUrlLabel" spellcheck="false"></textarea>
+    </div>
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="row-btns">
+    <button class="ghost" id="shareCloseBtn" type="button">닫기</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* 눈 내리기 */
+  var snow = $("snow");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (var i = 0; i < 46; i++) {
+      var f = document.createElement("span");
+      f.className = "flake";
+      var size = 2 + Math.random() * 4;
+      f.style.width = f.style.height = size + "px";
+      f.style.left = (Math.random() * 100) + "vw";
+      f.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+      f.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+      f.style.animationDuration = (7 + Math.random() * 9) + "s";
+      f.style.animationDelay = (-Math.random() * 14) + "s";
+      snow.appendChild(f);
+    }
+  }
+
+  var GROUPS = {
+    family: {
+      to: "우리 가족 여러분", prefix: "사랑하는",
+      body: [
+        "새해 첫날, 가장 먼저 우리 가족 모두에게 감사 인사를 전하고 싶었어요. 어른들부터 아이들까지, 각자 자리에서 애쓰며 서로 챙겨 주는 가족이 있어 늘 든든합니다. 멀리 있어도 마음은 언제나 가까이 있어요.",
+        "새해에는 온 가족 모두 건강하시고, 하시는 일마다 좋은 결실 맺으시길 바랍니다. 올해는 더 자주 모여 얼굴 보고, 맛있는 것도 함께 나누는 한 해 만들어요."
+      ],
+      wishes: ["온 가족 건강", "웃음 가득", "자주 모이기"]
+    },
+    friend: {
+      to: "내 소중한 친구", prefix: "오래오래 함께할",
+      body: [
+        "자주 못 봐도 어제 본 것처럼 편하고, 무슨 일이 있어도 내 편이 되어 주는 네가 있어 든든해. 지난 한 해도 함께 웃어 줘서 고마워.",
+        "새해에는 네가 바라는 일들이 하나씩 이뤄지고, 건강하고 행복한 날만 가득하길 바라. 올해는 꼭 얼굴 보고 맛있는 거 먹자."
+      ],
+      wishes: ["소원 이루기", "건강하게", "꼭 만나기"]
+    },
+    coworker: {
+      to: "우리 동료들", prefix: "함께해서 든든한",
+      body: [
+        "일할 땐 누구보다 든든하고, 쉴 땐 누구보다 유쾌한 동료분들 덕분에 지난 한 해도 잘 버텼습니다. 힘들 때 건네준 말 한마디, 커피 한 잔이 큰 힘이 됐어요.",
+        "새해에는 애쓴 만큼 좋은 일로 돌아오고, 우리 모두 건강하게 웃으며 일할 수 있길 바랍니다. 올해도 잘 부탁드려요."
+      ],
+      wishes: ["서로 응원하기", "건강 챙기기", "웃으며 일하기"]
+    },
+    neighbor: {
+      to: "동네 이웃분들", prefix: "정다운",
+      body: [
+        "골목에서 마주칠 때마다 반갑게 인사해 주시고, 소소한 안부를 나눠 주셔서 고맙습니다. 덕분에 우리 동네가 더 따뜻하고 살기 좋은 곳이 됐어요.",
+        "새해에도 이웃끼리 정 나누며 건강하고 평안하게 지내요. 오가며 또 반갑게 만나요."
+      ],
+      wishes: ["정 나누기", "건강하게", "평안하게"]
+    },
+    alumni: {
+      to: "동문 여러분", prefix: "반가운",
+      body: [
+        "학교를 떠난 지 오래됐어도, 동문이라는 이름 하나로 반갑고 든든합니다. 각자 자리에서 열심히 살아온 한 해, 모두 수고 많으셨어요.",
+        "새해에는 하시는 일마다 좋은 결실 맺으시고, 건강과 웃음이 가득하시길 바랍니다. 올해는 반가운 얼굴로 한 번 만나요."
+      ],
+      wishes: ["좋은 결실", "건강과 웃음", "반갑게 만나기"]
+    }
+  };
+  var state = { group: "family" };
+  var DEFAULT_TITLE = "새해 복 많이 받으세요";
+  var DEFAULT_FROM = "김미선";
+  var OG_TITLE = "새해 복 많이 받으세요 · 가족·친구 연하장";
+  var OG_DESC = "2027 정미년, 따뜻한 마음과 함께 새해 연하장이 도착했습니다.";
+
+  function group(){ return GROUPS[state.group]; }
+  function val(id, fallback){
+    var v = $(id).value.trim();
+    return v || fallback;
+  }
+  function paragraphs(){
+    /* 인사말 문구 칸에 적힌 내용이 그대로 카드 문구가 된다 (빈 줄 = 문단 나눔) */
+    return $("bodyInput").value.split(/\n\s*\n/)
+      .map(function(p){ return p.trim(); })
+      .filter(function(p){ return p.length > 0; });
+  }
+  function titleText(){
+    return val("titleInput", "새해 복 많이 받으세요");
+  }
+  function dearText(to){
+    var title = titleText();
+    return to + ", " + title + (/[.!?]$/.test(title) ? "" : ".");
+  }
+
+  function render(){
+    var g = group();
+    var to = val("toInput", g.to);
+    $("coverPrefix").textContent = g.prefix;
+    $("coverTo").textContent = to;
+    $("coverTitle").textContent = titleText();
+    $("dearLine").textContent = dearText(to);
+    var body = $("letterBody");
+    body.innerHTML = "";
+    paragraphs().forEach(function(p){
+      var el = document.createElement("p");
+      el.textContent = p;
+      body.appendChild(el);
+    });
+    $("wish1").textContent = val("wishInput1", g.wishes[0]);
+    $("wish2").textContent = val("wishInput2", g.wishes[1]);
+    $("wish3").textContent = val("wishInput3", g.wishes[2]);
+    /* 편집 창 미리보기: 고른 인사말이 그 자리에서 바로 보이게 */
+    var preview = $("greetingPreview");
+    preview.innerHTML = "";
+    var dear = document.createElement("p");
+    dear.className = "p-dear";
+    dear.textContent = dearText(to);
+    preview.appendChild(dear);
+    paragraphs().forEach(function(p){
+      var el = document.createElement("p");
+      el.textContent = p;
+      preview.appendChild(el);
+    });
+    $("signName").textContent = val("fromInput", "김미선") + " 드림";
+  }
+
+  function selectGroup(key){
+    if (!GROUPS.hasOwnProperty(key)) key = "family";
+    state.group = key;
+    $("toInput").value = GROUPS[key].to;
+    $("bodyInput").value = GROUPS[key].body.join("\n\n");
+    $("wishInput1").value = GROUPS[key].wishes[0];
+    $("wishInput2").value = GROUPS[key].wishes[1];
+    $("wishInput3").value = GROUPS[key].wishes[2];
+    var chips = document.querySelectorAll(".group-chips .chip");
+    Array.prototype.forEach.call(chips, function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-g") === key ? "true" : "false");
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".group-chips .chip"), function(btn){
+    btn.addEventListener("click", function(){ selectGroup(btn.getAttribute("data-g")); });
+  });
+
+  ["toInput","titleInput","bodyInput","wishInput1","wishInput2","wishInput3","fromInput"].forEach(function(id){
+    $(id).addEventListener("input", render);
+  });
+  $("resetTextBtn").addEventListener("click", function(){
+    var g = group();
+    $("titleInput").value = "새해 복 많이 받으세요";
+    $("bodyInput").value = g.body.join("\n\n");
+    $("wishInput1").value = g.wishes[0];
+    $("wishInput2").value = g.wishes[1];
+    $("wishInput3").value = g.wishes[2];
+    render();
+    toast("기본 문구로 되돌렸어요.");
+  });
+
+  /* 카드 열고 닫기 */
+  var card = $("card"), coverFace = $("coverFace"), insideFace = $("insideFace");
+  var flipTimer = null;
+  function openCard(){
+    clearTimeout(flipTimer);
+    insideFace.hidden = false;
+    void insideFace.offsetWidth;
+    card.classList.add("open");
+    flipTimer = setTimeout(function(){ coverFace.hidden = true; }, 680);
+  }
+  function closeCard(){
+    clearTimeout(flipTimer);
+    coverFace.hidden = false;
+    void coverFace.offsetWidth;
+    card.classList.remove("open");
+    flipTimer = setTimeout(function(){ insideFace.hidden = true; }, 680);
+  }
+  $("openBtn").addEventListener("click", openCard);
+  $("closeBtn").addEventListener("click", closeCard);
+
+  /* 편집 시트 · 카톡 공유 스튜디오 */
+  var sheet = $("sheet"), shareSheet = $("shareSheet"), scrim = $("scrim");
+  function syncScrim(){
+    scrim.classList.toggle("show", sheet.classList.contains("show") || shareSheet.classList.contains("show"));
+  }
+  function setSheet(open){
+    sheet.classList.toggle("show", open);
+    sheet.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) setShareSheet(false);
+    syncScrim();
+  }
+  function setShareSheet(open){
+    shareSheet.classList.toggle("show", open);
+    shareSheet.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) {
+      sheet.classList.remove("show");
+      sheet.setAttribute("aria-hidden", "true");
+      updateShareUrl();
+    }
+    syncScrim();
+  }
+  function closeSheets(){ setSheet(false); setShareSheet(false); }
+  $("makeBtn").addEventListener("click", function(){ setSheet(true); });
+  $("doneBtn").addEventListener("click", function(){ setSheet(false); openCard(); });
+  $("shareBtn").addEventListener("click", function(){ setShareSheet(true); });
+  $("sheetShareBtn").addEventListener("click", function(){ setShareSheet(true); });
+  $("shareCloseBtn").addEventListener("click", function(){ setShareSheet(false); });
+  scrim.addEventListener("click", function(){ closeSheets(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeSheets();
+  });
+
+  /* 토스트 */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* 인사말 복사 */
+  function greetingText(){
+    var to = val("toInput", group().to);
+    var lines = [dearText(to), ""];
+    paragraphs().forEach(function(p){ lines.push(p, ""); });
+    lines.push(val("fromInput", "김미선") + " 드림");
+    return lines.join("\n");
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var text = greetingText();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toast("인사말을 복사했어요."); }
+      catch (e) { toast("복사가 안 됐어요. 길게 눌러 복사해 주세요."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){
+        toast("인사말을 복사했어요. 붙여넣어 보내세요.");
+      }, fallback);
+    } else fallback();
+  });
+
+  /* ---------- 받는 분 맞춤 링크 (?to=&from=&type=&msg=) ---------- */
+  function clipText(v, max){
+    v = String(v == null ? "" : v).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+    return v.length > max ? v.slice(0, max) : v;
+  }
+  function applyLinkParams(){
+    var p = null;
+    try { p = new URLSearchParams(window.location.search); } catch (e) { p = null; }
+    var type = p ? String(p.get("type") || "") : "";
+    selectGroup(GROUPS.hasOwnProperty(type) ? type : "family");
+    if (!p) { render(); return; }
+    if (p.has("to")) { var to = clipText(p.get("to"), 24).trim(); if (to) $("toInput").value = to; }
+    if (p.has("from")) { var from = clipText(p.get("from"), 24).trim(); if (from) $("fromInput").value = from; }
+    if (p.has("title")) { var title = clipText(p.get("title"), 30).trim(); if (title) $("titleInput").value = title; }
+    if (p.has("msg")) { var msg = clipText(p.get("msg"), 500); if (msg.trim()) $("bodyInput").value = msg; }
+    for (var i = 1; i <= 3; i++) {
+      if (p.has("wish" + i)) {
+        var wish = clipText(p.get("wish" + i), 12).trim();
+        if (wish) $("wishInput" + i).value = wish;
+      }
+    }
+    render();
+  }
+
+  /* ---------- 카카오톡 공유 스튜디오 ---------- */
+  var shareUrlBox = $("shareUrlBox"), shareStatus = $("shareStatus");
+
+  function siteBase(){
+    if (location.protocol === "file:") return "";
+    var path = location.pathname.replace(/[^\/]*$/, "").replace(/\/+$/, "");
+    return location.origin + path;
+  }
+  function siteHome(){
+    var b = siteBase();
+    if (b) return b + "/";
+    return location.href.replace(/[?#].*$/, "").replace(/[^\/]*$/, "");
+  }
+  function ogImageUrl(){ return siteHome() + "assets/og-card.jpg"; }
+
+  function buildShareUrl(){
+    var g = group();
+    var to = val("toInput", g.to);
+    var from = val("fromInput", DEFAULT_FROM);
+    var p = [
+      "to=" + encodeURIComponent(to),
+      "from=" + encodeURIComponent(from),
+      "type=" + encodeURIComponent(state.group)
+    ];
+    var body = $("bodyInput").value.replace(/\r\n?/g, "\n");
+    if (body.trim() && body !== g.body.join("\n\n")) p.push("msg=" + encodeURIComponent(body));
+    var title = titleText();
+    if (title !== DEFAULT_TITLE) p.push("title=" + encodeURIComponent(title));
+    for (var i = 0; i < 3; i++) {
+      var wish = val("wishInput" + (i + 1), g.wishes[i]);
+      if (wish !== g.wishes[i]) p.push("wish" + (i + 1) + "=" + encodeURIComponent(wish));
+    }
+    return siteHome() + "?" + p.join("&");
+  }
+  function updateShareUrl(){
+    if (!shareUrlBox) return;
+    var url = buildShareUrl();
+    if (shareUrlBox.value !== url) shareUrlBox.value = url;
+  }
+
+  var shareStatusTimer = null;
+  function setShareStatus(msg, kind){
+    if (!shareStatus) return;
+    clearTimeout(shareStatusTimer);
+    shareStatus.textContent = msg || "";
+    shareStatus.className = "share-status" + (kind ? " " + kind : "");
+    if (msg) {
+      shareStatusTimer = setTimeout(function(){
+        shareStatus.textContent = "";
+        shareStatus.className = "share-status";
+      }, 6000);
+    }
+  }
+
+  function copyViaExecCommand(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      try { ta.focus(); ta.select(); } catch (e) {}
+      try { ta.setSelectionRange(0, text.length); } catch (e2) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e3) { ok = false; }
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, cb){
+    var finished = false;
+    function done(ok){ if (finished) return; finished = true; cb(!!ok); }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ done(copyViaExecCommand(text)); });
+        return;
+      }
+    } catch (e) {}
+    done(copyViaExecCommand(text));
+  }
+  function copyShareLink(toastMsg){
+    var url = buildShareUrl();
+    updateShareUrl();
+    copyText(url, function(ok){
+      if (ok) {
+        setShareStatus("링크를 복사했어요. 카카오톡 대화방에 붙여 넣어 보내세요.", "ok");
+        toast(toastMsg || "링크를 복사했어요! 카톡에 붙여 넣어 보내세요.");
+      } else {
+        setShareStatus("복사가 잘 안 됐어요. 아래 링크를 길게 눌러 직접 복사해 주세요.", "err");
+        try { shareUrlBox.focus(); shareUrlBox.select(); } catch (e) {}
+        toast("아래 링크를 길게 눌러 직접 복사해 주세요.");
+      }
+    });
+  }
+
+  var NO_KAKAO_KEY_MSG = "카카오 앱 키를 연결하면 말풍선 카드로 바로 보내요. 지금은 링크를 복사했어요! 카톡에 붙여 넣어 주세요.";
+  var NO_KAKAO_SDK_MSG = "카카오 SDK를 불러오지 못해 링크를 복사했어요! 카톡에 붙여 넣어 주세요.";
+
+  function sendKakaoShare(){
+    var url = buildShareUrl();
+    updateShareUrl();
+    if (url.length > 1400) {
+      copyShareLink("본문이 길어 전체 링크를 복사했어요! 카톡에 붙여 넣어 주세요.");
+      return;
+    }
+    var key = String(window.KAKAO_JS_KEY || "").trim();
+    if (!key) { copyShareLink(NO_KAKAO_KEY_MSG); return; }
+    try {
+      if (window.Kakao && typeof window.Kakao.init === "function" &&
+          typeof window.Kakao.isInitialized === "function" && !window.Kakao.isInitialized()) {
+        window.Kakao.init(key);
+      }
+    } catch (e) {}
+    if (!(window.Kakao && window.Kakao.Share && typeof window.Kakao.Share.sendDefault === "function" &&
+          typeof window.Kakao.isInitialized === "function" && window.Kakao.isInitialized())) {
+      copyShareLink(NO_KAKAO_SDK_MSG);
+      return;
+    }
+    try {
+      window.Kakao.Share.sendDefault({
+        objectType: "feed",
+        throughTalk: false,
+        content: {
+          title: OG_TITLE,
+          description: OG_DESC,
+          imageUrl: ogImageUrl(),
+          link: { mobileWebUrl: url, webUrl: url }
+        },
+        buttons: [
+          { title: "연하장 열기", link: { mobileWebUrl: url, webUrl: url } }
+        ]
+      });
+      setShareStatus("카카오톡으로 보낼 대화 상대를 골라 주세요.", "ok");
+    } catch (e) {
+      copyShareLink(NO_KAKAO_SDK_MSG);
+    }
+  }
+
+  function previewAsReceiver(){
+    var url = buildShareUrl();
+    updateShareUrl();
+    try { window.history.replaceState(null, "", url); } catch (e) {}
+    setShareSheet(false);
+    if (card.classList.contains("open")) closeCard();
+    toast("받는 분이 보게 될 화면이에요.");
+  }
+
+  $("kakaoShareBtn").addEventListener("click", sendKakaoShare);
+  $("linkCopyBtn").addEventListener("click", function(){ copyShareLink(); });
+  $("previewBtn").addEventListener("click", previewAsReceiver);
+  shareUrlBox.addEventListener("click", function(){ try { shareUrlBox.select(); } catch (e) {} });
+
+  /* 이미지로 저장 (표지 그림 + 고른 인사말 PNG) */
+  function wrapLines(ctx, text, maxWidth){
+    var lines = [], line = "";
+    text.split(/\s+/).forEach(function(word){
+      var trial = line ? line + " " + word : word;
+      if (ctx.measureText(trial).width <= maxWidth || !line) {
+        line = trial;
+      } else {
+        lines.push(line);
+        line = word;
+      }
+      while (ctx.measureText(line).width > maxWidth && line.length > 1) {
+        var cut = line.length - 1;
+        while (cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxWidth) cut--;
+        lines.push(line.slice(0, cut));
+        line = line.slice(cut);
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  $("saveImgBtn").addEventListener("click", function(){
+    var img = new Image();
+    img.onload = function(){
+      var W = 1080, PAD = 64, TEXT_W = W - PAD * 2;
+      var g = group();
+      var to = val("toInput", g.to);
+
+      var measure = document.createElement("canvas").getContext("2d");
+      measure.font = "400 38px 'Noto Sans KR', sans-serif";
+      var paraLines = paragraphs().map(function(p){ return wrapLines(measure, p, TEXT_W); });
+      var lineCount = paraLines.reduce(function(n, l){ return n + l.length; }, 0);
+      var fh = 760;
+      var H = 54 + fh + 78 + 96 + 44 + lineCount * 60 + (paraLines.length - 1) * 28 + 170 + 96;
+
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      ctx.fillStyle = "#fffdf7";
+      ctx.fillRect(0, 0, W, H);
+
+      var fx = 54, fy = 54, fw = W - 108, r = 64;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(fx + r, fy);
+      ctx.arcTo(fx + fw, fy, fx + fw, fy + fh, r);
+      ctx.arcTo(fx + fw, fy + fh, fx, fy + fh, r);
+      ctx.arcTo(fx, fy + fh, fx, fy, r);
+      ctx.arcTo(fx, fy, fx + fw, fy, r);
+      ctx.closePath();
+      ctx.clip();
+      var scale = Math.max(fw / img.width, fh / img.height);
+      var dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, fx + (fw - dw) / 2, fy + (fh - dh) * 0.42, dw, dh);
+      ctx.restore();
+      ctx.strokeStyle = "#d9d4c7"; ctx.lineWidth = 2;
+      ctx.stroke();
+
+      var y = fy + fh + 78;
+      ctx.fillStyle = "#7a8078";
+      ctx.font = "500 40px 'Noto Sans KR', sans-serif";
+      ctx.fillText(g.prefix + " " + to + "께", PAD, y);
+
+      y += 96;
+      ctx.fillStyle = "#2b3330";
+      var imgTitle = titleText(), titleSize = 76;
+      ctx.font = "900 " + titleSize + "px 'Noto Serif KR', serif";
+      while (ctx.measureText(imgTitle).width > TEXT_W && titleSize > 36) {
+        titleSize -= 4;
+        ctx.font = "900 " + titleSize + "px 'Noto Serif KR', serif";
+      }
+      ctx.fillText(imgTitle, PAD - 4, y);
+
+      y += 44;
+      ctx.fillStyle = "#3d4541";
+      ctx.font = "400 38px 'Noto Sans KR', sans-serif";
+      paraLines.forEach(function(lines, idx){
+        if (idx > 0) y += 28;
+        lines.forEach(function(line){
+          y += 60;
+          ctx.fillText(line, PAD, y);
+        });
+      });
+
+      y += 100;
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#2b3330";
+      ctx.font = "64px 'Nanum Pen Script', cursive";
+      ctx.fillText(val("fromInput", "김미선") + " 드림", W - PAD, y);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#a49d8c";
+      ctx.font = "500 30px 'Noto Sans KR', sans-serif";
+      ctx.fillText("2027 · 정미년 새해", PAD, H - 56);
+
+      cv.toBlob(function(blob){
+        if (!blob) { toast("이미지를 만들지 못했어요."); return; }
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "가족친구-연하장.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        toast("연하장 이미지를 저장했어요.");
+      }, "image/png");
+    };
+    img.onerror = function(){ toast("그림을 불러오지 못했어요."); };
+    img.src = "assets/cover.jpg";
+  });
+
+  applyLinkParams();
+})();
+</script>
+</body>
+</html>
